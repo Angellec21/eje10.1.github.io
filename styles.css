@@ -1,0 +1,398 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #00121b;
+    --bg-darker: #000812;
+    --card-bg: #071726;
+    --card-border: rgba(255,255,255,0.04);
+    --text: #e6f3fb;
+    --text-muted: #9bb0c2;
+    --primary: #00bcd4;
+    --accent: #46e6b8;
+    --danger: #ff6b6b;
+    --success: #4caf50;
+    --warning: #ffc107;
+    --surface: rgba(255,255,255,0.02);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 70%);
+    min-height: 100vh;
+    padding: 2rem;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* FORM WRAPPER: Contenedor principal del formulario */
+.form-wrapper {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 8, 20, 0.6);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(6px);
+    animation: slideUp 0.35s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* KEYFRAME: Animación de entrada */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TÍTULOS */
+h1 {
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+/* FORM GROUP */
+.form-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* INPUTS */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"] {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: linear-gradient(135deg, rgba(7,23,38,0.8) 0%, rgba(15,30,48,0.8) 100%);
+    color: var(--text);
+    transition: all 0.25s ease;
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+}
+
+input.valid {
+    border-color: var(--success);
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.05) 0%, rgba(67, 160, 71, 0.03) 100%);
+}
+
+input.invalid {
+    border-color: var(--danger);
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.05) 0%, rgba(244, 67, 54, 0.03) 100%);
+}
+
+/* MENSAJES DE ERROR */
+.error-message {
+    display: none;
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    font-weight: 500;
+    animation: slideDown 0.25s ease;
+}
+
+.form-group.error .error-message {
+    display: block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ÍCONO DE ÉXITO */
+.success-icon {
+    position: absolute;
+    right: 1rem;
+    top: 2.8rem;
+    color: var(--success);
+    font-size: 1.3rem;
+    display: none;
+    animation: popIn 0.3s ease;
+}
+
+.form-group.valid .success-icon {
+    display: block;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* INDICADOR DE FORTALEZA DE CONTRASEÑA */
+.password-strength {
+    margin-top: 0.8rem;
+    padding: 0.8rem;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+}
+
+.strength-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.strength-bar::before {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 0%;
+    transition: all 0.4s ease;
+}
+
+.strength-bar.weak::before {
+    width: 33%;
+    background: linear-gradient(90deg, #ff6b6b, #e53935);
+}
+
+.strength-bar.medium::before {
+    width: 66%;
+    background: linear-gradient(90deg, #ffc107, #f57c00);
+}
+
+.strength-bar.strong::before {
+    width: 100%;
+    background: linear-gradient(90deg, #4caf50, #43a047);
+}
+
+.strength-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* CHECKBOX GROUP */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    transition: all 0.25s ease;
+}
+
+.checkbox-group:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(255,255,255,0.08);
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+/* BOTÓN DE ENVÍO */
+.submit-btn {
+    width: 100%;
+    padding: 1.1rem;
+    background: linear-gradient(90deg, #004a70 0%, #0077a8 100%);
+    color: var(--text);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1.5rem;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 122, 168, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* LOGIN LINK */
+.login-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--card-border);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.login-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.25s ease;
+}
+
+.login-link a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+/* TOAST NOTIFICATIONS */
+.toast-container {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 1200;
+}
+
+.toast {
+    background: rgba(7, 23, 38, 0.95);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 24px rgba(0, 8, 20, 0.6);
+    max-width: 360px;
+    animation: slideInRight 0.22s ease;
+}
+
+.toast.success {
+    border-color: var(--success);
+}
+
+.toast.warning {
+    border-color: var(--danger);
+}
+
+.toast.hide {
+    animation: slideOutRight 0.22s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(120px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(120px);
+    }
+}
+
+@media (max-width: 768px) {
+    .form-wrapper {
+        padding: 2rem;
+    }
+    
+    h1 {
+        font-size: 1.7rem;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+        padding: 0.9rem;
+    }
+    
+    .toast {
+        max-width: 90vw;
+    }
+}
